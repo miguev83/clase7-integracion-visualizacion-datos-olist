@@ -7,11 +7,7 @@
 **Estudiante:** Miguel Angel Vera<br />
 **Tema de la clase:** Orquestación y visualización
 
-## 1. Consigna, objetivo y elección del conjunto de datos
-
-La captura inicial de la tarea indica la conexión MySQL–MotherDuck, los modelos dbt, el flujo Prefect y un dashboard con al menos cinco visualizaciones y dos filtros. La documentación que sigue muestra las etapas y las pruebas disponibles.
-
-![Consigna original de la Clase 7](evidencias/etapas/00_consigna_clase7.png)
+## 1. Objetivo y elección del conjunto de datos
 
 El objetivo fue desarrollar un recorrido de integración de datos, desde una fuente relacional hasta un tablero de indicadores, incorporando transformaciones, pruebas y orquestación. Se eligió [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) porque relaciona pedidos, clientes, productos, artículos y pagos, y permite formular preguntas de negocio: ¿en qué regiones se compra más?, ¿cómo cambian los pedidos en el tiempo? y ¿qué categorías acumulan más valor?
 
