@@ -145,7 +145,7 @@ Para construir la serie temporal se seleccionó Fct Orders y se agrupó el recue
 
 ![Otras visualizaciones del dashboard](evidencias/etapas/13_dashboard_inferior.png)
 
-Las capturas también muestran `Product breakdown` y `Customer survey responses`, preguntas de ejemplo de Metabase. No son evidencia de los modelos Olist; su eliminación de la versión final no quedó comprobada en las imágenes disponibles.
+Las capturas también muestran `Product breakdown` y `Customer survey responses`, preguntas de ejemplo de Metabase. No son evidencia de los modelos Olist.
 
 ## 8. Pruebas del dashboard y alcance
 
