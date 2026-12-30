@@ -1,0 +1,6 @@
+.env
+**/.env
+**/profiles.yml
+**/__pycache__/
+**/target/
+**/logs/
