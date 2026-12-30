@@ -56,4 +56,4 @@ Agregué filtros de fecha de compra y estado del cliente. Para comprobarlos en l
 
 El proyecto demuestra un proceso reproducible desde el origen MySQL hasta las tablas analíticas y la visualización. Los conteos, las pruebas y la ejecución en Prefect permiten revisar las etapas realizadas. El repositorio contiene el informe, el código y las evidencias para su verificación.
 
-**Enlace para el profesor:** https://github.com/miguev83/clase5-maven-fuzzy-factory/blob/main/README_CLASE7.md
+**Enlace para el profesor:** https://github.com/miguev83/clase7-integracion-visualizacion-datos-olist
