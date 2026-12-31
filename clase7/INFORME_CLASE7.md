@@ -31,7 +31,7 @@ La ejecución más reciente de dbt build terminó con PASS=25, WARN=0 y ERROR=0.
 
 Prefect coordinó la sincronización de Airbyte y, al recibir el estado exitoso, ejecutó dbt build [3]. La ejecución más reciente, illustrious-vulture, terminó en Completed con dos tareas. El trabajo de Airbyte 50 concluyó correctamente y dbt registró PASS=25. Al finalizar volvió a aparecer un ConnectionResetError de Windows después del estado Completed; su causa no se determinó.
 
-En Metabase se muestran pedidos por mes, región, estado del pedido, valor de artículos por categoría y un análisis regional de pedidos y entregas [4]. Se configuraron filtros de fecha de compra y estado del cliente. En la tarjeta de región se verificó BA y noviembre de 2017 con 250 pedidos en Nordeste, frente a 3.380 pedidos con BA sin fecha. Ambos filtros quedaron vinculados a las cinco tarjetas y el estudiante confirmó visualmente la respuesta de las tarjetas restantes. Las dos preguntas de ejemplo fueron retiradas del tablero; las capturas anteriores muestran la etapa previa.
+En Metabase se muestran pedidos por mes, región, estado del pedido, valor de artículos por categoría y un análisis regional de pedidos y entregas [4]. Se configuraron filtros de fecha de compra y estado del cliente. En la tarjeta de región se verificó BA y noviembre de 2017 con 250 pedidos en Nordeste, frente a 3.380 pedidos con BA sin fecha. Ambos filtros quedaron vinculados a las cinco tarjetas y el estudiante confirmó visualmente la respuesta de las tarjetas restantes. Las dos preguntas de ejemplo fueron retiradas del tablero. La captura actual muestra las cinco visualizaciones con los filtros seleccionados.
 
 ## V. Interpretación y conclusiones
 
@@ -43,9 +43,7 @@ La ejecución confirma el recorrido desde MySQL hasta MotherDuck y la transforma
 - [Resultado dbt build](evidencias/dbt_build.png)
 - [Gráfico de linaje dbt](evidencias/dag_dbt.png)
 - [Flujo Prefect completado](evidencias/prefect.png)
-- [Parte superior del dashboard](evidencias/dashboard_superior.png)
-- [Visualizaciones de Olist y tarjetas de ejemplo](evidencias/dashboard_visualizaciones.png)
-- [Prueba conjunta de filtros para BA y noviembre de 2017](evidencias/dashboard_filtros.png)
+- [Dashboard actualizado y prueba conjunta de filtros](evidencias/etapas/dashboard_final_olist.png)
 
 ## Referencias
 

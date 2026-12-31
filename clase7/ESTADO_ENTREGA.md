@@ -25,4 +25,4 @@ La prueba conjunta de BA y noviembre de 2017 mostró 250 pedidos en Pedidos por 
 ## Antes de entregar
 
 - Confirmar con el profesor si se aceptan los esquemas con el prefijo de Clase 7.
-- Para mostrar la versión más reciente con imágenes, obtener nuevas capturas del flujo y del dashboard: las incluidas son anteriores; los registros de texto documentan las pruebas nuevas.
+- La captura del dashboard fue actualizada. La captura de Prefect es de la ejecución anterior; el registro de texto documenta la ejecución nueva con 17 pruebas.

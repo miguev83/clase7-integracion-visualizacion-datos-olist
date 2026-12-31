@@ -176,11 +176,9 @@ Para construir la serie temporal se seleccionó Fct Orders y se agrupó el recue
 
 ![Evolución mensual de pedidos](evidencias/etapas/11b_evolucion_mensual.png)
 
-![Parte superior del dashboard](evidencias/etapas/12_dashboard_superior.png)
+![Dashboard actualizado de Olist con cinco visualizaciones y dos filtros](evidencias/etapas/dashboard_final_olist.png)
 
-![Otras visualizaciones del dashboard](evidencias/etapas/13_dashboard_inferior.png)
-
-Las capturas también muestran `Product breakdown` y `Customer survey responses`, preguntas de ejemplo de Metabase. No son evidencia de los modelos Olist. Posteriormente se retiraron del dashboard sin eliminar las preguntas originales.
+Las dos tarjetas de ejemplo de Metabase se retiraron del dashboard; las preguntas originales permanecen disponibles fuera de este.
 
 ## 8. Pruebas del dashboard y alcance
 
@@ -194,11 +192,11 @@ La consulta de pedidos por región clasifica cada estado brasileño mediante `CA
 
 ![Resultado para el estado BA sin fecha](evidencias/etapas/14_filtro_estado.png)
 
-![Resultado con ambos filtros: BA y noviembre de 2017](evidencias/etapas/15_filtros_combinados.png)
+[Ver el dashboard actualizado con ambos filtros aplicados](evidencias/etapas/dashboard_final_olist.png)
 
 ![Consulta regional y filtro combinado en Metabase](evidencias/etapas/16_consulta_filtros.png)
 
-Después de conectar los filtros restantes se verificó que las cinco tarjetas de Olist tienen ambos mapeos. Al ejecutar las consultas SQL con BA y noviembre de 2017, región y análisis regional devolvieron 250 pedidos y los estados sumaron 250. Las capturas anteriores muestran una etapa previa. El estudiante confirmó visualmente que Pedidos por mes muestra 250 y el gráfico de valor por categoría cambia con ambos filtros.
+Después de conectar los filtros restantes se verificó que las cinco tarjetas de Olist tienen ambos mapeos. Al ejecutar las consultas SQL con BA y noviembre de 2017, región y análisis regional devolvieron 250 pedidos y los estados sumaron 250. La captura actual muestra el tablero con cinco tarjetas y ambos filtros. El estudiante confirmó visualmente que Pedidos por mes muestra 250 y el gráfico de valor por categoría cambia con ambos filtros.
 
 ## 9. Revisión, reproducción y acceso
 
