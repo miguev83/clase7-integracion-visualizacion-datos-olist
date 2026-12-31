@@ -99,23 +99,58 @@ La capa `clase7_olist_staging` contiene seis vistas: `stg_orders`, `stg_customer
 
 Para evitar multiplicar importes cuando un pedido tiene varios artículos y varios pagos, `fct_orders` agrega cada conjunto por `order_id` antes de unirlo a los pedidos. El valor de pago puede incluir el flete; no debe sumarse nuevamente sin revisar el indicador.
 
-La ejecución registrada de `dbt build` terminó con **PASS=22, WARN=0, ERROR=0 y SKIP=0**. Las 22 operaciones comprenden ocho modelos y **14 pruebas**, no 22 pruebas. Se comprobaron, entre otras propiedades, valores no nulos, unicidad y ausencia de importes negativos. Esto respalda las reglas implementadas, pero no demuestra por sí solo la calidad total de los datos.
+La ejecución más reciente de `dbt build`, realizada después de agregar dbt-expectations, terminó con **PASS=25, WARN=0, ERROR=0 y SKIP=0**. Las 25 operaciones comprenden ocho modelos y **17 pruebas**: 12 genéricas, tres de dbt-expectations y dos singulares. [Ver registro de la ejecución](evidencias/dbt_build_17_tests.txt). Se comprobaron, entre otras propiedades, valores no nulos, unicidad y ausencia de importes negativos. Esto respalda las reglas implementadas, pero no demuestra por sí solo la calidad total de los datos.
 
-![Resultado de dbt build](evidencias/etapas/07_dbt_build.png)
+![Resultado anterior de dbt build con 14 pruebas](evidencias/etapas/07_dbt_build.png)
 
 La documentación y el linaje se generaron con dbt Docs. El linaje permite seguir las dependencias entre tablas de origen, modelos staging y marts.
 
 ![Generación de dbt Docs](evidencias/etapas/08_dbt_docs_generate.png)
 
-![Linaje de los modelos dbt](evidencias/etapas/09_grafico_linaje.png)
+El siguiente diagrama se generó a partir de las dependencias de fuentes y modelos del proyecto actualizado. La captura de dbt Docs que aparece después corresponde a la ejecución anterior.
+
+```mermaid
+flowchart LR
+    s_olist_category_translation[("olist_category_translation")]
+    s_olist_customers[("olist_customers")]
+    s_olist_order_items[("olist_order_items")]
+    s_olist_order_payments[("olist_order_payments")]
+    s_olist_orders[("olist_orders")]
+    s_olist_products[("olist_products")]
+    m_fct_orders["fct_orders"]
+    m_fct_order_items["fct_order_items"]
+    m_stg_category_translation["stg_category_translation"]
+    m_stg_customers["stg_customers"]
+    m_stg_orders["stg_orders"]
+    m_stg_order_items["stg_order_items"]
+    m_stg_order_payments["stg_order_payments"]
+    m_stg_products["stg_products"]
+    m_stg_order_items --> m_fct_orders
+    m_stg_order_payments --> m_fct_orders
+    m_stg_orders --> m_fct_orders
+    m_stg_customers --> m_fct_orders
+    m_stg_order_items --> m_fct_order_items
+    m_stg_orders --> m_fct_order_items
+    m_stg_customers --> m_fct_order_items
+    m_stg_products --> m_fct_order_items
+    m_stg_category_translation --> m_fct_order_items
+    s_olist_category_translation --> m_stg_category_translation
+    s_olist_customers --> m_stg_customers
+    s_olist_orders --> m_stg_orders
+    s_olist_order_items --> m_stg_order_items
+    s_olist_order_payments --> m_stg_order_payments
+    s_olist_products --> m_stg_products
+```
+
+![Linaje de los modelos dbt en la ejecución anterior](evidencias/etapas/09_grafico_linaje.png)
 
 ## 6. Orquestación con Prefect
 
-El flujo `Clase 7 - Olist Airbyte dbt` coordina dos etapas: solicitar y esperar la sincronización de Airbyte y, ante su finalización exitosa, ejecutar `dbt build`. La ejecución observada `sincere-vulture` quedó en estado **Completed**; el trabajo 49 de Airbyte terminó correctamente y dbt volvió a registrar PASS=22.
+El flujo `Clase 7 - Olist Airbyte dbt` coordina dos etapas: solicitar y esperar la sincronización de Airbyte y, ante su finalización exitosa, ejecutar `dbt build`. La ejecución anterior `sincere-vulture` quedó en estado Completed con 14 pruebas. Luego de agregar las tres expectativas, se ejecutó nuevamente el flujo: `illustrious-vulture` terminó en **Completed**, Airbyte completó el trabajo 50 y dbt registró **PASS=25** con 17 pruebas. [Ver registro de la ejecución](evidencias/prefect_flujo_17_tests.txt).
 
-![Ejecución del flujo de Prefect](evidencias/etapas/10_prefect_flujo.png)
+![Ejecución anterior del flujo de Prefect](evidencias/etapas/10_prefect_flujo.png)
 
-Tras el estado Completed se observó un `ConnectionResetError` de Windows en el cierre. Su causa y recurrencia no fueron determinadas. El estado completado acredita la ejecución mostrada, no garantiza que futuras ejecuciones estén libres de errores.
+Tras el estado Completed se observó un `ConnectionResetError` de Windows en el cierre. La causa no fue determinada; el aviso volvió a observarse después de la ejecución nueva. El estado completado acredita la ejecución mostrada, no garantiza que futuras ejecuciones estén libres de errores.
 
 El [flujo Prefect](prefect_olist.py), el [código auxiliar](ecommerce_pipeline_corregido.py) y el archivo de ejemplo de variables están en el repositorio. Para ejecutarlos en otro entorno es necesario adaptar rutas, servicios, credenciales y configuración; no se incluyen secretos. El flujo se ejecutó manualmente en la evidencia disponible.
 
@@ -145,7 +180,7 @@ Para construir la serie temporal se seleccionó Fct Orders y se agrupó el recue
 
 ![Otras visualizaciones del dashboard](evidencias/etapas/13_dashboard_inferior.png)
 
-Las capturas también muestran `Product breakdown` y `Customer survey responses`, preguntas de ejemplo de Metabase. No son evidencia de los modelos Olist.
+Las capturas también muestran `Product breakdown` y `Customer survey responses`, preguntas de ejemplo de Metabase. No son evidencia de los modelos Olist. Posteriormente se retiraron del dashboard sin eliminar las preguntas originales.
 
 ## 8. Pruebas del dashboard y alcance
 
@@ -163,7 +198,7 @@ La consulta de pedidos por región clasifica cada estado brasileño mediante `CA
 
 ![Consulta regional y filtro combinado en Metabase](evidencias/etapas/16_consulta_filtros.png)
 
-La prueba acredita que ambos filtros afectaron a la tarjeta regional. Las capturas no demuestran que todas las demás tarjetas respondan a ambos filtros: para cada una debe revisarse su vinculación y probarse por separado. Tampoco se verificó en las capturas la retirada de las dos preguntas de ejemplo.
+Después de conectar los filtros restantes se verificó que las cinco tarjetas de Olist tienen ambos mapeos. Al ejecutar las consultas SQL con BA y noviembre de 2017, región y análisis regional devolvieron 250 pedidos y los estados sumaron 250. Las capturas anteriores muestran una etapa previa. El estudiante confirmó visualmente que Pedidos por mes muestra 250 y el gráfico de valor por categoría cambia con ambos filtros.
 
 ## 9. Revisión, reproducción y acceso
 

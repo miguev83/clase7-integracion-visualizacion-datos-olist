@@ -9,7 +9,7 @@
 
 ## Resumen
 
-Se integró el conjunto brasileño de comercio electrónico Olist con MySQL, Airbyte, MotherDuck, dbt, Prefect y Metabase [1]. El proyecto continúa las prácticas de modelado y calidad de las clases 5 y 6. Se comprobaron seis tablas sincronizadas, 448.440 registros, ocho modelos dbt y 14 pruebas. Prefect completó la sincronización y dbt build. El dashboard reúne cinco preguntas de Olist y dos filtros; se verificó su aplicación combinada en una de las tarjetas.
+Se integró el conjunto brasileño de comercio electrónico Olist con MySQL, Airbyte, MotherDuck, dbt, Prefect y Metabase [1]. El proyecto continúa las prácticas de modelado y calidad de las clases 5 y 6. Se comprobaron seis tablas sincronizadas, 448.440 registros, ocho modelos dbt y 17 pruebas. Prefect completó la sincronización y dbt build. El dashboard reúne cinco preguntas de Olist y dos filtros; se verificó su aplicación combinada en una de las tarjetas.
 
 ## I. Introducción y objetivo
 
@@ -25,13 +25,13 @@ Los conteos coincidieron en MySQL y MotherDuck: 99.441 pedidos, 99.441 clientes,
 
 Se construyeron seis modelos staging y dos marts en clase7_olist_staging y clase7_olist_marts. fct_orders conserva una fila por pedido y fct_order_items una fila por artículo. Para evitar duplicar importes, los pagos y artículos se agregan por pedido antes de unirse en fct_orders.
 
-dbt build terminó con PASS=22, WARN=0 y ERROR=0. El total comprende seis vistas, dos tablas y 14 pruebas. Se probaron unicidad, valores no nulos, importes no negativos y unicidad de artículos por pedido. dbt Docs generó el catálogo y el gráfico de linaje [2]. La consigna cita main_staging y main_marts; aquí se usaron esquemas separados con nombres de clase 7.
+La ejecución más reciente de dbt build terminó con PASS=25, WARN=0 y ERROR=0. El total comprende seis vistas, dos tablas y 17 pruebas: 12 genéricas, tres de dbt-expectations y dos singulares. Se probaron unicidad, valores no nulos, importes no negativos y unicidad de artículos por pedido. dbt Docs generó el catálogo y el gráfico de linaje [2]. La consigna cita main_staging y main_marts; aquí se usaron esquemas separados con nombres de clase 7.
 
 ## IV. Orquestación y dashboard
 
-Prefect coordinó la sincronización de Airbyte y, al recibir el estado exitoso, ejecutó dbt build [3]. La ejecución sincere-vulture terminó en Completed con dos tareas. El trabajo de Airbyte 49 concluyó correctamente y dbt volvió a registrar PASS=22. Al finalizar apareció un ConnectionResetError de Windows después del estado Completed, cuya recurrencia no se ha comprobado.
+Prefect coordinó la sincronización de Airbyte y, al recibir el estado exitoso, ejecutó dbt build [3]. La ejecución más reciente, illustrious-vulture, terminó en Completed con dos tareas. El trabajo de Airbyte 50 concluyó correctamente y dbt registró PASS=25. Al finalizar volvió a aparecer un ConnectionResetError de Windows después del estado Completed; su causa no se determinó.
 
-En Metabase se muestran pedidos por mes, región, estado del pedido, valor de artículos por categoría y un análisis regional de pedidos y entregas [4]. Se configuraron filtros de fecha de compra y estado del cliente. En la tarjeta de región se verificó BA y noviembre de 2017 con 250 pedidos en Nordeste, frente a 3.380 pedidos con BA sin fecha. No se comprobó que todas las tarjetas respondan a ambos filtros. Las capturas anteriores aún muestran dos preguntas de ejemplo; su retirada del dashboard final queda por verificar.
+En Metabase se muestran pedidos por mes, región, estado del pedido, valor de artículos por categoría y un análisis regional de pedidos y entregas [4]. Se configuraron filtros de fecha de compra y estado del cliente. En la tarjeta de región se verificó BA y noviembre de 2017 con 250 pedidos en Nordeste, frente a 3.380 pedidos con BA sin fecha. Ambos filtros quedaron vinculados a las cinco tarjetas y el estudiante confirmó visualmente la respuesta de las tarjetas restantes. Las dos preguntas de ejemplo fueron retiradas del tablero; las capturas anteriores muestran la etapa previa.
 
 ## V. Interpretación y conclusiones
 

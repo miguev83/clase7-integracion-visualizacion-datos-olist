@@ -1,104 +1,116 @@
 version: 2
 models:
   - name: stg_category_translation
-    description: Registros de category_translation preparados desde Olist.
+    description: Traducciones de categorías de productos de Olist.
     columns:
       - name: product_category_name
-        description: Campo product_category_name del conjunto Olist.
+        description: Nombre de la categoría del producto en portugués.
         data_tests:
           - unique
           - not_null
       - name: product_category_name_english
-        description: Campo product_category_name_english del conjunto Olist.
+        description: Nombre de la categoría traducido al inglés.
   - name: stg_customers
-    description: Registros de customers preparados desde Olist.
+    description: Clientes de Olist y su ubicación geográfica.
     columns:
       - name: customer_id
-        description: Campo customer_id del conjunto Olist.
+        description: Identificador del cliente asociado al pedido.
         data_tests:
           - unique
           - not_null
       - name: customer_unique_id
-        description: Campo customer_unique_id del conjunto Olist.
+        description: Identificador estable del cliente entre pedidos.
       - name: customer_zip_code_prefix
-        description: Campo customer_zip_code_prefix del conjunto Olist.
+        description: Prefijo del código postal del cliente.
       - name: customer_city
-        description: Campo customer_city del conjunto Olist.
+        description: Ciudad del cliente.
       - name: customer_state
-        description: Campo customer_state del conjunto Olist.
+        description: Sigla del estado brasileño del cliente.
   - name: stg_order_items
-    description: Registros de order_items preparados desde Olist.
+    description: Artículos de pedidos con producto, vendedor, precio y flete.
     columns:
       - name: order_id
-        description: Campo order_id del conjunto Olist.
+        description: Identificador del pedido.
       - name: order_item_id
-        description: Campo order_item_id del conjunto Olist.
+        description: Número de línea del artículo dentro del pedido.
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 1
       - name: product_id
-        description: Campo product_id del conjunto Olist.
+        description: Identificador del producto.
       - name: seller_id
-        description: Campo seller_id del conjunto Olist.
+        description: Identificador del vendedor.
       - name: shipping_limit_date
-        description: Campo shipping_limit_date del conjunto Olist.
+        description: Fecha límite de envío del artículo.
       - name: price
-        description: Campo price del conjunto Olist.
+        description: Precio del artículo en reales, sin sumar el flete.
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0
       - name: freight_value
-        description: Campo freight_value del conjunto Olist.
+        description: Importe del flete del artículo en reales.
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0
   - name: stg_order_payments
-    description: Registros de order_payments preparados desde Olist.
+    description: Pagos de pedidos con medio, cuotas e importe.
     columns:
       - name: order_id
-        description: Campo order_id del conjunto Olist.
+        description: Identificador del pedido.
       - name: payment_sequential
-        description: Campo payment_sequential del conjunto Olist.
+        description: Número secuencial del pago dentro del pedido.
       - name: payment_type
-        description: Campo payment_type del conjunto Olist.
+        description: Medio de pago utilizado.
       - name: payment_installments
-        description: Campo payment_installments del conjunto Olist.
+        description: Cantidad de cuotas del pago.
       - name: payment_value
-        description: Campo payment_value del conjunto Olist.
+        description: Importe del registro de pago en reales.
   - name: stg_orders
-    description: Registros de orders preparados desde Olist.
+    description: Pedidos de Olist con estado y fechas del proceso de entrega.
     columns:
       - name: order_id
-        description: Campo order_id del conjunto Olist.
+        description: Identificador del pedido.
         data_tests:
           - unique
           - not_null
       - name: customer_id
-        description: Campo customer_id del conjunto Olist.
+        description: Identificador del cliente asociado al pedido.
       - name: order_status
-        description: Campo order_status del conjunto Olist.
+        description: Estado de procesamiento o entrega del pedido.
       - name: order_purchase_timestamp
-        description: Campo order_purchase_timestamp del conjunto Olist.
+        description: Fecha y hora de compra del pedido.
       - name: order_approved_at
-        description: Campo order_approved_at del conjunto Olist.
+        description: Fecha y hora de aprobación del pedido.
       - name: order_delivered_carrier_date
-        description: Campo order_delivered_carrier_date del conjunto Olist.
+        description: Fecha y hora de entrega al transportista.
       - name: order_delivered_customer_date
-        description: Campo order_delivered_customer_date del conjunto Olist.
+        description: Fecha y hora de entrega al cliente.
       - name: order_estimated_delivery_date
-        description: Campo order_estimated_delivery_date del conjunto Olist.
+        description: Fecha estimada de entrega al cliente.
   - name: stg_products
-    description: Registros de products preparados desde Olist.
+    description: Productos de Olist con categoría y características físicas.
     columns:
       - name: product_id
-        description: Campo product_id del conjunto Olist.
+        description: Identificador del producto.
         data_tests:
           - unique
           - not_null
       - name: product_category_name
-        description: Campo product_category_name del conjunto Olist.
+        description: Nombre de la categoría del producto en portugués.
       - name: product_name_lenght
-        description: Campo product_name_lenght del conjunto Olist.
+        description: Longitud registrada del nombre del producto.
       - name: product_description_lenght
-        description: Campo product_description_lenght del conjunto Olist.
+        description: Longitud registrada de la descripción del producto.
       - name: product_photos_qty
-        description: Campo product_photos_qty del conjunto Olist.
+        description: Cantidad de fotografías del producto.
       - name: product_weight_g
-        description: Campo product_weight_g del conjunto Olist.
+        description: Peso del producto en gramos.
       - name: product_length_cm
-        description: Campo product_length_cm del conjunto Olist.
+        description: Longitud del producto en centímetros.
       - name: product_height_cm
-        description: Campo product_height_cm del conjunto Olist.
+        description: Altura del producto en centímetros.
       - name: product_width_cm
-        description: Campo product_width_cm del conjunto Olist.
+        description: Anchura del producto en centímetros.

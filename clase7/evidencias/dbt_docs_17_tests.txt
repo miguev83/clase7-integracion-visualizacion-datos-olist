@@ -1,0 +1,8 @@
+01:24:29  Running with dbt=1.12.7
+01:24:31  Registered adapter: duckdb=1.11.1
+01:24:34  Found 8 models, 17 data tests, 6 sources, 833 macros
+01:24:34
+01:24:34  Concurrency: 1 threads (target='dev')
+01:24:34
+01:24:48  Building catalog
+01:24:48  Catalog written to C:\Users\mvera\Proyectos\dbt\Clase7_Repositorio_Independiente\clase7\dbt_olist\target\catalog.json

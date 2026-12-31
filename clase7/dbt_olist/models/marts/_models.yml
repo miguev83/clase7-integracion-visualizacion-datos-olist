@@ -1,27 +1,59 @@
 version: 2
 models:
   - name: fct_orders
-    description: Una fila por pedido con importes agregados por pedido.
+    description: Una fila por pedido con cliente, fechas e importes agregados por pedido.
     columns:
       - name: order_id
-        description: Identificador del pedido.
+        description: Identificador único del pedido.
         data_tests: [unique, not_null]
-      - name: payment_value
-        description: Suma de pagos del pedido en reales.
+      - name: customer_id
+        description: Identificador de cliente asociado al pedido.
+      - name: customer_unique_id
+        description: Identificador estable del cliente entre pedidos.
+      - name: customer_city
+        description: Ciudad del cliente.
       - name: customer_state
-        description: Estado brasileño del cliente.
+        description: Sigla del estado brasileño del cliente.
+      - name: order_status
+        description: Estado de procesamiento o entrega del pedido.
       - name: order_purchase_timestamp
-        description: Fecha y hora de compra.
+        description: Fecha y hora de compra del pedido.
+      - name: order_delivered_customer_date
+        description: Fecha y hora de entrega al cliente, si está disponible.
+      - name: order_estimated_delivery_date
+        description: Fecha estimada de entrega del pedido.
+      - name: item_count
+        description: Cantidad de líneas de artículo asociadas al pedido.
+      - name: item_value
+        description: Suma de los precios de los artículos del pedido en reales.
+      - name: freight_value
+        description: Suma del flete de los artículos del pedido en reales.
+      - name: payment_value
+        description: Suma de pagos del pedido en reales; puede incluir flete.
   - name: fct_order_items
-    description: Una fila por artículo de pedido con categoría y estado.
+    description: Una fila por artículo de pedido con producto, categoría y estado del cliente.
     columns:
       - name: order_id
-        description: Identificador del pedido.
+        description: Identificador del pedido al que pertenece el artículo.
         data_tests: [not_null]
       - name: order_item_id
         description: Número del artículo dentro del pedido.
         data_tests: [not_null]
+      - name: product_id
+        description: Identificador del producto vendido.
+      - name: seller_id
+        description: Identificador del vendedor del artículo.
       - name: price
-        description: Precio del artículo en reales.
+        description: Precio del artículo en reales, sin sumar el flete.
+      - name: freight_value
+        description: Importe del flete del artículo en reales.
+      - name: order_purchase_timestamp
+        description: Fecha y hora de compra del pedido.
+      - name: order_status
+        description: Estado de procesamiento o entrega del pedido.
+      - name: customer_state
+        description: Sigla del estado brasileño del cliente.
       - name: product_category_name
         description: Categoría del producto en portugués.
+      - name: product_category_name_english
+        description: Categoría del producto traducida al inglés, cuando está disponible.

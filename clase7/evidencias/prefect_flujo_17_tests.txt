@@ -1,0 +1,119 @@
+22:33:59.538 | INFO    | Flow run 'illustrious-vulture' - Beginning flow run 'illustrious-vulture' for flow 'Clase 7 - Olist Airbyte dbt'
+22:33:59.567 | INFO    | Flow run 'illustrious-vulture' - View at http://127.0.0.1:4200/runs/flow-run/afb0f73b-301f-4299-8aab-1af4c4b0f7b6
+22:33:59.572 | INFO    | Flow run 'illustrious-vulture' - Iniciando sincronizacion de Olist.
+22:34:03.924 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Trabajo de Airbyte iniciado: 50
+22:34:05.386 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:34:16.753 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:34:29.014 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:34:39.983 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:34:51.883 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:35:03.213 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:35:14.618 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:35:26.099 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:35:36.820 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:35:47.468 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:35:58.071 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:36:08.768 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:36:20.020 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:36:31.042 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:36:42.462 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:36:54.044 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:37:05.474 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:37:16.092 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:37:27.120 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:37:37.726 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:37:48.879 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:38:00.456 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:38:11.498 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:38:22.701 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:38:33.482 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:38:44.365 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:38:55.283 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:39:06.102 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:39:17.079 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:39:28.041 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:39:39.368 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:39:50.395 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:40:01.491 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:40:12.725 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:40:24.491 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:40:35.375 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: running
+22:40:47.679 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Estado del trabajo 50: succeeded
+22:40:47.693 | INFO    | Task run 'Extract and Load with Airbyte-00f' - Finished in state Completed()
+22:40:47.694 | INFO    | Flow run 'illustrious-vulture' - Airbyte finalizo correctamente. Iniciando dbt build.
+01:40:55  Running with dbt=1.12.7
+01:40:56  Registered adapter: duckdb=1.11.1
+01:40:58  Found 8 models, 17 data tests, 6 sources, 833 macros
+01:40:58
+01:40:58  Concurrency: 1 threads (target='dev')
+01:40:58
+01:41:11  1 of 25 START sql view model clase7_olist_staging.stg_category_translation ..... [RUN]
+01:41:14  1 of 25 OK created sql view model clase7_olist_staging.stg_category_translation  [OK in 2.33s]
+01:41:14  2 of 25 START sql view model clase7_olist_staging.stg_customers ................ [RUN]
+01:41:16  2 of 25 OK created sql view model clase7_olist_staging.stg_customers ........... [OK in 2.17s]
+01:41:16  3 of 25 START sql view model clase7_olist_staging.stg_order_items .............. [RUN]
+01:41:18  3 of 25 OK created sql view model clase7_olist_staging.stg_order_items ......... [OK in 2.23s]
+01:41:18  4 of 25 START sql view model clase7_olist_staging.stg_order_payments ........... [RUN]
+01:41:21  4 of 25 OK created sql view model clase7_olist_staging.stg_order_payments ...... [OK in 2.85s]
+01:41:21  5 of 25 START sql view model clase7_olist_staging.stg_orders ................... [RUN]
+01:41:24  5 of 25 OK created sql view model clase7_olist_staging.stg_orders .............. [OK in 2.53s]
+01:41:24  6 of 25 START sql view model clase7_olist_staging.stg_products ................. [RUN]
+01:41:27  6 of 25 OK created sql view model clase7_olist_staging.stg_products ............ [OK in 2.99s]
+01:41:27  7 of 25 START test not_null_stg_category_translation_product_category_name ..... [RUN]
+01:41:27  7 of 25 PASS not_null_stg_category_translation_product_category_name ........... [PASS in 0.42s]
+01:41:27  8 of 25 START test unique_stg_category_translation_product_category_name ....... [RUN]
+01:41:27  8 of 25 PASS unique_stg_category_translation_product_category_name ............. [PASS in 0.39s]
+01:41:27  9 of 25 START test not_null_stg_customers_customer_id .......................... [RUN]
+01:41:28  9 of 25 PASS not_null_stg_customers_customer_id ................................ [PASS in 0.39s]
+01:41:28  10 of 25 START test unique_stg_customers_customer_id ........................... [RUN]
+01:41:28  10 of 25 PASS unique_stg_customers_customer_id ................................. [PASS in 0.43s]
+01:41:28  11 of 25 START test assert_nonnegative_order_items ............................. [RUN]
+01:41:29  11 of 25 PASS assert_nonnegative_order_items ................................... [PASS in 0.40s]
+01:41:29  12 of 25 START test assert_unique_order_item ................................... [RUN]
+01:41:29  12 of 25 PASS assert_unique_order_item ......................................... [PASS in 0.40s]
+01:41:29  13 of 25 START test dbt_expectations_expect_column_values_to_be_between_stg_order_items_freight_value__0  [RUN]
+01:41:29  13 of 25 PASS dbt_expectations_expect_column_values_to_be_between_stg_order_items_freight_value__0  [PASS in 0.41s]
+01:41:29  14 of 25 START test dbt_expectations_expect_column_values_to_be_between_stg_order_items_order_item_id__1  [RUN]
+01:41:30  14 of 25 PASS dbt_expectations_expect_column_values_to_be_between_stg_order_items_order_item_id__1  [PASS in 0.54s]
+01:41:30  15 of 25 START test dbt_expectations_expect_column_values_to_be_between_stg_order_items_price__0  [RUN]
+01:41:30  15 of 25 PASS dbt_expectations_expect_column_values_to_be_between_stg_order_items_price__0  [PASS in 0.42s]
+01:41:30  16 of 25 START test not_null_stg_orders_order_id ............................... [RUN]
+01:41:31  16 of 25 PASS not_null_stg_orders_order_id ..................................... [PASS in 0.40s]
+01:41:31  17 of 25 START test unique_stg_orders_order_id ................................. [RUN]
+01:41:31  17 of 25 PASS unique_stg_orders_order_id ....................................... [PASS in 0.42s]
+01:41:31  18 of 25 START test not_null_stg_products_product_id ........................... [RUN]
+01:41:32  18 of 25 PASS not_null_stg_products_product_id ................................. [PASS in 0.40s]
+01:41:32  19 of 25 START test unique_stg_products_product_id ............................. [RUN]
+01:41:32  19 of 25 PASS unique_stg_products_product_id ................................... [PASS in 0.40s]
+01:41:32  20 of 25 START sql table model clase7_olist_marts.fct_orders ................... [RUN]
+01:41:35  20 of 25 OK created sql table model clase7_olist_marts.fct_orders .............. [OK in 2.91s]
+01:41:35  21 of 25 START sql table model clase7_olist_marts.fct_order_items .............. [RUN]
+01:41:38  21 of 25 OK created sql table model clase7_olist_marts.fct_order_items ......... [OK in 2.86s]
+01:41:38  22 of 25 START test not_null_fct_orders_order_id ............................... [RUN]
+01:41:38  22 of 25 PASS not_null_fct_orders_order_id ..................................... [PASS in 0.41s]
+01:41:38  23 of 25 START test unique_fct_orders_order_id ................................. [RUN]
+01:41:39  23 of 25 PASS unique_fct_orders_order_id ....................................... [PASS in 0.41s]
+01:41:39  24 of 25 START test not_null_fct_order_items_order_id .......................... [RUN]
+01:41:39  24 of 25 PASS not_null_fct_order_items_order_id ................................ [PASS in 0.39s]
+01:41:39  25 of 25 START test not_null_fct_order_items_order_item_id ..................... [RUN]
+01:41:40  25 of 25 PASS not_null_fct_order_items_order_item_id ........................... [PASS in 0.40s]
+01:41:40
+01:41:40  Finished running 2 table models, 17 data tests, 6 view models in 0 hours 0 minutes and 41.65 seconds (41.65s).
+01:41:40
+01:41:40  Completed successfully
+01:41:40
+01:41:40  Done. PASS=25 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=25
+22:41:41.845 | INFO    | Task run 'Transform and test with dbt-fe4' - Finished in state Completed()
+22:41:41.850 | INFO    | Flow run 'illustrious-vulture' - Flujo Olist completado. Trabajo Airbyte: 50
+22:41:41.928 | INFO    | Flow run 'illustrious-vulture' - Finished in state Completed()
+Conexion Airbyte verificada correctamente: fce01634-34fa-4171-a372-14d893fa0d8a
+22:41:41.931 | ERROR   | asyncio - Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Se ha forzado la interrupción de una conexión existente por el host remoto

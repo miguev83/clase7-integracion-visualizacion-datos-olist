@@ -1,0 +1,62 @@
+01:22:46  Running with dbt=1.12.7
+01:22:47  Registered adapter: duckdb=1.11.1
+01:22:55  Found 8 models, 17 data tests, 6 sources, 833 macros
+01:22:55
+01:22:55  Concurrency: 1 threads (target='dev')
+01:22:55
+01:23:12  1 of 25 START sql view model clase7_olist_staging.stg_category_translation ..... [RUN]
+01:23:15  1 of 25 OK created sql view model clase7_olist_staging.stg_category_translation  [OK in 3.04s]
+01:23:15  2 of 25 START sql view model clase7_olist_staging.stg_customers ................ [RUN]
+01:23:17  2 of 25 OK created sql view model clase7_olist_staging.stg_customers ........... [OK in 2.50s]
+01:23:17  3 of 25 START sql view model clase7_olist_staging.stg_order_items .............. [RUN]
+01:23:20  3 of 25 OK created sql view model clase7_olist_staging.stg_order_items ......... [OK in 2.24s]
+01:23:20  4 of 25 START sql view model clase7_olist_staging.stg_order_payments ........... [RUN]
+01:23:22  4 of 25 OK created sql view model clase7_olist_staging.stg_order_payments ...... [OK in 2.21s]
+01:23:22  5 of 25 START sql view model clase7_olist_staging.stg_orders ................... [RUN]
+01:23:24  5 of 25 OK created sql view model clase7_olist_staging.stg_orders .............. [OK in 2.25s]
+01:23:24  6 of 25 START sql view model clase7_olist_staging.stg_products ................. [RUN]
+01:23:26  6 of 25 OK created sql view model clase7_olist_staging.stg_products ............ [OK in 2.19s]
+01:23:26  7 of 25 START test not_null_stg_category_translation_product_category_name ..... [RUN]
+01:23:27  7 of 25 PASS not_null_stg_category_translation_product_category_name ........... [PASS in 0.44s]
+01:23:27  8 of 25 START test unique_stg_category_translation_product_category_name ....... [RUN]
+01:23:27  8 of 25 PASS unique_stg_category_translation_product_category_name ............. [PASS in 0.41s]
+01:23:27  9 of 25 START test not_null_stg_customers_customer_id .......................... [RUN]
+01:23:28  9 of 25 PASS not_null_stg_customers_customer_id ................................ [PASS in 0.44s]
+01:23:28  10 of 25 START test unique_stg_customers_customer_id ........................... [RUN]
+01:23:28  10 of 25 PASS unique_stg_customers_customer_id ................................. [PASS in 0.45s]
+01:23:28  11 of 25 START test assert_nonnegative_order_items ............................. [RUN]
+01:23:29  11 of 25 PASS assert_nonnegative_order_items ................................... [PASS in 0.67s]
+01:23:29  12 of 25 START test assert_unique_order_item ................................... [RUN]
+01:23:29  12 of 25 PASS assert_unique_order_item ......................................... [PASS in 0.53s]
+01:23:29  13 of 25 START test dbt_expectations_expect_column_values_to_be_between_stg_order_items_freight_value__0  [RUN]
+01:23:30  13 of 25 PASS dbt_expectations_expect_column_values_to_be_between_stg_order_items_freight_value__0  [PASS in 0.44s]
+01:23:30  14 of 25 START test dbt_expectations_expect_column_values_to_be_between_stg_order_items_order_item_id__1  [RUN]
+01:23:30  14 of 25 PASS dbt_expectations_expect_column_values_to_be_between_stg_order_items_order_item_id__1  [PASS in 0.43s]
+01:23:30  15 of 25 START test dbt_expectations_expect_column_values_to_be_between_stg_order_items_price__0  [RUN]
+01:23:31  15 of 25 PASS dbt_expectations_expect_column_values_to_be_between_stg_order_items_price__0  [PASS in 0.57s]
+01:23:31  16 of 25 START test not_null_stg_orders_order_id ............................... [RUN]
+01:23:31  16 of 25 PASS not_null_stg_orders_order_id ..................................... [PASS in 0.43s]
+01:23:31  17 of 25 START test unique_stg_orders_order_id ................................. [RUN]
+01:23:32  17 of 25 PASS unique_stg_orders_order_id ....................................... [PASS in 0.72s]
+01:23:32  18 of 25 START test not_null_stg_products_product_id ........................... [RUN]
+01:23:32  18 of 25 PASS not_null_stg_products_product_id ................................. [PASS in 0.44s]
+01:23:32  19 of 25 START test unique_stg_products_product_id ............................. [RUN]
+01:23:33  19 of 25 PASS unique_stg_products_product_id ................................... [PASS in 0.47s]
+01:23:33  20 of 25 START sql table model clase7_olist_marts.fct_orders ................... [RUN]
+01:23:37  20 of 25 OK created sql table model clase7_olist_marts.fct_orders .............. [OK in 3.63s]
+01:23:37  21 of 25 START sql table model clase7_olist_marts.fct_order_items .............. [RUN]
+01:23:40  21 of 25 OK created sql table model clase7_olist_marts.fct_order_items ......... [OK in 3.93s]
+01:23:40  22 of 25 START test not_null_fct_orders_order_id ............................... [RUN]
+01:23:41  22 of 25 PASS not_null_fct_orders_order_id ..................................... [PASS in 0.45s]
+01:23:41  23 of 25 START test unique_fct_orders_order_id ................................. [RUN]
+01:23:41  23 of 25 PASS unique_fct_orders_order_id ....................................... [PASS in 0.42s]
+01:23:41  24 of 25 START test not_null_fct_order_items_order_id .......................... [RUN]
+01:23:42  24 of 25 PASS not_null_fct_order_items_order_id ................................ [PASS in 0.41s]
+01:23:42  25 of 25 START test not_null_fct_order_items_order_item_id ..................... [RUN]
+01:23:42  25 of 25 PASS not_null_fct_order_items_order_item_id ........................... [PASS in 0.41s]
+01:23:42
+01:23:42  Finished running 2 table models, 17 data tests, 6 view models in 0 hours 0 minutes and 47.68 seconds (47.68s).
+01:23:42
+01:23:42  Completed successfully
+01:23:42
+01:23:42  Done. PASS=25 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=25

@@ -1,0 +1,11 @@
+Verificación posterior a la sincronización: dashboard Olist
+Filtros: fecha de compra y estado del cliente. Tarjetas: 5.
+OK: Pedidos por mes – Olist. | ambos filtros conectados | consulta completada
+OK: Pedidos por región de Brasil. | ambos filtros conectados | consulta completada
+OK: Análisis de pedidos y entregas por región | ambos filtros conectados | consulta completada
+OK: Pedidos por estado del pedido. | ambos filtros conectados | consulta completada
+OK: Qué categorías de productos acumulan mayor valor de artículos | ambos filtros conectados | consulta completada
+OK BA, noviembre 2017: Pedidos por región de Brasil. | pedidos=250
+OK BA, noviembre 2017: Análisis de pedidos y entregas por región | pedidos=250
+OK BA, noviembre 2017: Pedidos por estado del pedido. | pedidos=250
+El estudiante confirmó visualmente que pedidos por mes muestra 250 y el valor por categoría cambia con ambos filtros.
