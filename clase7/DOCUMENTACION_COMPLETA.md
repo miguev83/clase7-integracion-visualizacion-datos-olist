@@ -200,7 +200,7 @@ Después de conectar los filtros restantes se verificó que las cinco tarjetas d
 
 ## 9. Revisión, reproducción y acceso
 
-Para revisar la entrega no se necesita acceder al equipo del estudiante: el repositorio incluye código, capturas y el [informe final](Informe_final_IEEE_Clase7.pdf). Las interfaces localhost de Metabase, Prefect y dbt Docs funcionaban en el equipo local y no constituyen enlaces accesibles desde otra computadora.
+Para revisar la entrega no se necesita acceder al equipo del estudiante: el repositorio incluye código, capturas y el [informe final](Informe-clase7-integracion-visualizacion-datos-olist.pdf). Las interfaces localhost de Metabase, Prefect y dbt Docs funcionaban en el equipo local y no constituyen enlaces accesibles desde otra computadora.
 
 Para reproducir la solución en otro ambiente deben obtenerse los CSV de Olist, crear la base MySQL, configurar y ejecutar Airbyte hacia una cuenta autorizada de MotherDuck, adaptar el perfil dbt y las rutas y variables del flujo, ejecutar las pruebas y conectar Metabase. La configuración depende de las versiones y credenciales del entorno. La reproducción independiente no fue verificada como parte de estas capturas.
 

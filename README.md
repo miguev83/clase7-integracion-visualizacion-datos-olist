@@ -10,7 +10,7 @@
 
 Este repositorio reúne el trabajo de Clase 7, desde la carga del conjunto histórico de comercio electrónico Olist hasta su transformación, orquestación y visualización.
 
-- **[Informe final con estructura IEEE — 3 páginas](clase7/Informe_final_IEEE_Clase7.pdf).**
+- **[Informe final con estructura IEEE — 3 páginas](clase7/Informe-clase7-integracion-visualizacion-datos-olist.pdf).**
 - [Documentación paso a paso y capturas](clase7/DOCUMENTACION_COMPLETA.md).
 - [Diccionario de la base de datos](clase7/DICCIONARIO_DATOS.md).
 - [Estado de los requisitos y pruebas](clase7/ESTADO_ENTREGA.md).
